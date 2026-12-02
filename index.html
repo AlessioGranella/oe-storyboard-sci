@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Storyboard Coppa del Mondo di sci alpino</title>
+
+<style>
+/* ── Font ─────────────────────────────────────────────────────────────── */
+@font-face{font-family:"Hedvig Letters Serif";src:url("assets/fonts/HedvigLettersSerif-18pt-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("assets/fonts/AtkinsonHyperlegibleNext-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("assets/fonts/AtkinsonHyperlegibleNext-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Mono";src:url("assets/fonts/AtkinsonHyperlegibleMono-VariableFont_wght.ttf") format("truetype");font-weight:200 800;font-display:swap}
+
+/* ── Token OE ─────────────────────────────────────────────────────────── */
+:root{
+  --bluette-050:#EFE5FF;
+  --bluette-700:#4400B3;
+  --bluette-800:#340088;
+  --bluette-900:#270065;
+  --bluette-950:#13012F;
+  --lime-400:#B9FF69;
+  --ball:#D8F23A;           /* giallo-verde della pallina: da verificare sul girato */
+  --white:#FFFFFF;
+  --num:#F8F5F9;            /* bianco appena velato di viola, dal brief */
+  --black:#000000;
+  --gray-100:#F1F1F1;
+  --gray-300:#D2D2D2;
+  --gray-600:#6E6E6E;
+  --gray-500:#999999;
+  --gray-700:#545454;
+
+  --serif:"Hedvig Letters Serif",Georgia,serif;
+  --sans:"Atkinson Hyperlegible Next",-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono:"Atkinson Hyperlegible Mono",ui-monospace,"SF Mono",Menlo,monospace;
+
+  --max:1440px;
+  --pad:40px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+
+body{
+  background:var(--white);color:var(--black);
+  font-family:var(--sans);font-size:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+
+/* ── Header ───────────────────────────────────────────────────────────── */
+.masthead{background:var(--bluette-700);color:var(--white);padding:64px 0 56px}
+.masthead .wrap{display:flex;flex-direction:column;gap:28px}
+.eyebrow{
+  font-family:var(--mono);font-size:12px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.14em;color:var(--lime-400);
+}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.4vw,60px);line-height:1.06;letter-spacing:-.01em;max-width:20ch}
+.sub{font-size:17px;line-height:1.5;max-width:62ch;color:rgba(255,255,255,.86)}
+
+.meta{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:1px;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.28);margin-top:6px;
+}
+.meta div{background:var(--bluette-700);padding:16px 18px}
+.meta dt{
+  font-family:var(--mono);font-size:11px;font-weight:600;text-transform:uppercase;
+  letter-spacing:.12em;color:rgba(255,255,255,.62);margin-bottom:6px;
+}
+.meta dd{font-size:15px;line-height:1.35}
+
+/* ── Linea dei tempi (al posto del video montato, che ancora non c'è) ── */
+.hero{background:var(--black);color:var(--white);padding:56px 0 64px}
+.hero .wrap{display:flex;flex-direction:column;gap:22px}
+.hero h2{
+  font-family:var(--mono);font-size:12px;font-weight:600;text-transform:uppercase;
+  letter-spacing:.14em;color:var(--lime-400);
+}
+.tl{position:relative;display:flex;height:76px;border:1px solid rgba(255,255,255,.3)}
+.tl .seg{position:relative;border-right:1px solid rgba(255,255,255,.3);padding:10px 10px;overflow:hidden}
+.tl .seg:last-child{border-right:0}
+.tl .seg b{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.tl .seg span{display:block;font-size:13px;line-height:1.3;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl .seg.k{background:var(--bluette-900)}
+.tl .seg.end{background:var(--bluette-700)}
+.tl .hit{position:absolute;top:-7px;bottom:-7px;width:2px;background:var(--lime-400)}
+.tl .hit::after{content:"";position:absolute;top:-6px;left:-5px;width:12px;height:12px;background:var(--lime-400)}
+.ruler{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.5);margin-top:-12px}
+.mix{position:relative;height:44px;border:1px solid rgba(255,255,255,.3);overflow:hidden}
+.mix svg{position:absolute;inset:0;width:100%;height:100%}
+.mix .lbl{position:absolute;left:10px;top:6px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.hero .player{display:grid;grid-template-columns:minmax(240px,380px) 1fr;gap:40px;align-items:end}
+.hero video{width:100%;aspect-ratio:9/16;height:auto;display:block;background:var(--bluette-900);border:1px solid rgba(255,255,255,.25)}
+@media (max-width:900px){.hero .player{grid-template-columns:1fr}.hero video{max-width:380px}}
+.hero .caption{font-size:14px;color:rgba(255,255,255,.66);max-width:86ch}
+.hero .caption strong{color:rgba(255,255,255,.92)}
+
+/* ── Barra strumenti ──────────────────────────────────────────────────── */
+.toolbar{border-bottom:1px solid var(--gray-300);background:var(--white);position:sticky;top:0;z-index:10}
+.toolbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:24px;padding-top:14px;padding-bottom:14px}
+.toolbar .label{
+  font-family:var(--mono);font-size:11px;font-weight:600;text-transform:uppercase;
+  letter-spacing:.12em;color:var(--gray-700);
+}
+.toggle{display:inline-flex;align-items:center;gap:9px;cursor:pointer;user-select:none;font-size:14px}
+.toggle input{
+  appearance:none;width:17px;height:17px;border:1.5px solid var(--black);
+  background:var(--white);cursor:pointer;flex:none;display:grid;place-content:center;
+}
+.toggle input:checked{background:var(--bluette-700);border-color:var(--bluette-700)}
+.toggle input:checked::after{content:"";width:8px;height:8px;background:var(--lime-400)}
+.toggle input:focus-visible{outline:2px solid var(--bluette-700);outline-offset:2px}
+
+/* ── Griglia frame ────────────────────────────────────────────────────── */
+.board{padding:48px 0 96px}
+.board > .wrap > h2{
+  font-family:var(--mono);font-size:11px;font-weight:600;text-transform:uppercase;
+  letter-spacing:.14em;color:var(--gray-700);margin-bottom:10px;
+}
+.board > .wrap > p.lead{font-size:14px;color:var(--gray-700);max-width:86ch;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:48px 28px}
+.beat{display:flex;flex-direction:column}
+
+/* Il frame è il quadro 1080×1920 in scala: tutte le misure interne sono in cqw,
+   1cqw = 10,8 px sul video. Così le proporzioni sono quelle vere del montato. */
+.frame{
+  container-type:inline-size;
+  position:relative;aspect-ratio:9/16;overflow:hidden;
+  background:
+    radial-gradient(120% 70% at 50% 60%, var(--bluette-800) 0%, var(--bluette-900) 55%, var(--bluette-950) 100%);
+  border:1px solid var(--black);
+}
+.frame .sk,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:0}
+.sk .ln{fill:none;stroke:var(--bluette-050);stroke-opacity:.42;stroke-width:3}
+.sk .ln2{fill:none;stroke:var(--bluette-050);stroke-opacity:.22;stroke-width:2}
+.sk .fl{fill:var(--bluette-700);fill-opacity:.55}
+.sk .fd{fill:var(--bluette-950);fill-opacity:.8}
+.sk .ball{fill:var(--ball)}
+.sk .mv{fill:none;stroke:var(--ball);stroke-opacity:.55;stroke-width:3;stroke-dasharray:10 12}
+.sk .hairD{fill:#0d0420}
+.sk .hairB{fill:#cbb98a}
+
+/* velatura centrale per il testo, come nel tennis */
+.veil{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg, rgba(39,0,101,0) 28%, rgba(39,0,101,.55) 42%, rgba(39,0,101,.55) 62%, rgba(39,0,101,0) 76%)}
+
+/* blocco dati: etichetta Lime, numero Hedvig, didascalia Atkinson, centrati nel terzo centrale */
+.blk{position:absolute;left:6cqw;right:6cqw;top:50%;z-index:2;
+  transform:translateY(-50%);text-align:center;display:flex;flex-direction:column;align-items:center}
+.lab{font-family:var(--mono);font-weight:600;font-size:5cqw;letter-spacing:.06em;line-height:1.2;text-transform:uppercase;color:var(--lime-400)}
+.fig{font-family:var(--serif);font-weight:400;font-size:23cqw;line-height:1;letter-spacing:-.02em;color:var(--num);margin-top:2.4cqw;white-space:nowrap}
+.fig .u{font-size:.36em;letter-spacing:-.005em;margin-left:.08em}
+.fig .bar{font-size:.5em;opacity:.55;margin:0 .14em;position:relative;top:-.16em}
+.cap{font-family:var(--sans);font-size:3.9cqw;line-height:1.3;color:var(--bluette-050);margin-top:2.6cqw}
+.sec{font-family:var(--serif);font-size:9.6cqw;line-height:1;color:var(--lime-400);margin-top:3cqw}
+.sec2{font-family:var(--sans);font-size:3.9cqw;line-height:1.3;color:var(--bluette-050);margin-top:3.2cqw}
+.sec2 strong{font-family:var(--serif);font-weight:400;font-size:2.4em;color:var(--num);display:block;line-height:1;margin-bottom:.5cqw}
+.title{font-family:var(--serif);font-weight:400;font-size:10.4cqw;line-height:1.06;letter-spacing:-.015em;color:var(--num)}
+.title .d{display:block;font-family:var(--mono);font-size:3.15cqw;letter-spacing:.16em;text-transform:uppercase;color:var(--white);margin-top:4cqw}
+
+/* elementi fissi: monogramma in basso a sinistra, FITP + Nitto in basso a destra,
+   sopra il margine sicuro dei social (250 px dal bordo = 23cqw) */
+.fix{position:absolute;left:8.9cqw;right:8.9cqw;bottom:23cqw;z-index:3;display:flex;align-items:flex-end;justify-content:space-between}
+.fix .mono{width:5.6cqw;height:5.6cqw;color:var(--white)}
+.fix .lg{display:flex;align-items:center;gap:3.4cqw}
+.fix .fitp{height:6.4cqw;width:auto;display:block;filter:brightness(0) invert(1)}
+.fix .nitto{height:6.4cqw;width:auto;display:block}
+.stima{position:absolute;left:8.9cqw;bottom:16.6cqw;z-index:3;font-family:var(--mono);font-size:2.1cqw;letter-spacing:.08em;color:rgba(255,255,255,.62)}
+
+/* chiusura */
+.end{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.end img{width:64.8cqw;height:auto;display:block}
+.end .tag{font-family:var(--serif);font-size:5.6cqw;line-height:1.15;color:var(--white);margin-top:5.2cqw}
+.end-ref{position:absolute;left:8.9cqw;right:8.9cqw;bottom:11.1cqw;z-index:3;font-family:var(--mono);font-size:2.6cqw;line-height:1.4;letter-spacing:.02em;color:rgba(255,255,255,.78)}
+
+/* timecode */
+.layer{position:absolute;inset:0;z-index:4;padding:4.6cqw 5cqw;pointer-events:none}
+.tc{
+  font-family:var(--mono);font-size:4.6cqw;font-weight:600;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--lime-400);
+  text-shadow:0 1px 8px rgba(0,0,0,.7);
+}
+
+/* Aree sicure 9:16 per Reels/TikTok */
+.safe{position:absolute;inset:0;z-index:5;display:none;pointer-events:none}
+.grid.show-safe .safe{display:block}
+.safe::before{content:"";position:absolute;inset:7% 6% 13% 6%;outline:1px dashed rgba(185,255,105,.85)}
+.safe::after{
+  content:"AREA SICURA 9:16";position:absolute;left:6%;bottom:13%;transform:translateY(130%);
+  font-family:var(--mono);font-size:3.6cqw;font-weight:600;letter-spacing:.12em;color:var(--lime-400);
+}
+
+/* ── Animazione dei frame: la pallina e l'entrata a zoom del blocco ───── */
+.anim .blk{animation:zoom 2.6s cubic-bezier(.16,1,.3,1) infinite}
+.anim .end{animation:zoom 3.4s cubic-bezier(.16,1,.3,1) infinite}
+.anim .bnc{animation:bnc 2.6s cubic-bezier(.5,0,.5,1) infinite;transform-box:fill-box;transform-origin:center bottom}
+.anim .fall{animation:fall 2.6s cubic-bezier(.55,0,1,.45) infinite}
+.anim .crumble{animation:crumble 3.4s ease-in infinite;transform-box:fill-box;transform-origin:center}
+@keyframes zoom{
+  0%,18%{opacity:0;transform:translateY(-50%) scale(.55)}
+  38%{opacity:1;transform:translateY(-50%) scale(1)}
+  86%{opacity:1;transform:translateY(-50%) scale(1)}
+  100%{opacity:0;transform:translateY(-50%) scale(1)}
+}
+.end{transform:none}
+.anim .end{animation-name:zoomEnd}
+@keyframes zoomEnd{
+  0%,30%{opacity:0;transform:scale(.8)}
+  48%,92%{opacity:1;transform:scale(1)}
+  100%{opacity:0;transform:scale(1)}
+}
+@keyframes bnc{
+  0%{transform:translateY(-40%)}
+  20%{transform:translateY(0) scaleY(.82)}
+  26%{transform:translateY(-6%) scaleY(1)}
+  60%{transform:translateY(-40%)}
+  100%{transform:translateY(-40%)}
+}
+@keyframes fall{
+  0%{transform:translateY(-520px)}
+  22%{transform:translateY(0)}
+  100%{transform:translateY(0)}
+}
+@keyframes crumble{
+  0%,20%{transform:translate(0,0) rotate(0)}
+  70%,100%{transform:translate(var(--dx,0),var(--dy,240px)) rotate(var(--r,40deg));opacity:.2}
+}
+@media (prefers-reduced-motion:reduce){ .anim *{animation:none!important} }
+
+/* ── Metadati sotto il frame ──────────────────────────────────────────── */
+.info{border-left:1px solid var(--black);padding:16px 0 0 16px;margin-top:16px}
+.info .idx{
+  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--bluette-700);margin-bottom:12px;
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.chip{
+  font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--lime-400);color:var(--black);padding:3px 6px;
+}
+.chip.keep{background:var(--gray-300);color:var(--black)}
+.info dl{display:flex;flex-direction:column;gap:11px}
+.info dt{
+  font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--gray-500);margin-bottom:2px;
+}
+.info dd{font-size:14px;line-height:1.45}
+.info dd.prompt{font-size:13px;line-height:1.5;color:var(--gray-700)}
+.info dd.note{font-size:13px;line-height:1.5;color:var(--black)}
+.info code{font-family:var(--mono);font-size:.92em}
+
+/* ── Footer ───────────────────────────────────────────────────────────── */
+footer{background:var(--black);color:var(--white);padding:56px 0}
+footer .wrap{display:flex;flex-direction:column;gap:18px}
+footer h2{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.2}
+footer h2:not(:first-child){margin-top:22px}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:9px;max-width:80ch}
+footer li{font-size:15px;line-height:1.5;color:rgba(255,255,255,.78);padding-left:18px;position:relative}
+footer li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;background:var(--lime-400)}
+footer li strong{color:var(--white)}
+footer code{font-family:var(--mono);font-size:.9em;color:var(--lime-400)}
+footer .fine{
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.5);margin-top:14px;
+}
+
+@media (max-width:1200px){ .grid{grid-template-columns:repeat(3,1fr)} }
+@media (max-width:900px){ .grid{grid-template-columns:repeat(2,1fr)} .tl .seg span{display:none} }
+@media (max-width:640px){
+  :root{--pad:16px}
+  .grid{grid-template-columns:1fr;gap:36px}
+  .frame{max-width:380px}
+  .masthead{padding:44px 0 40px}
+  .tl .seg b{font-size:9px;letter-spacing:0}
+  .tl .seg{padding:8px 4px}
+}
+@media print{
+  .toolbar{display:none}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .beat{break-inside:avoid}
+  .anim *{animation:none!important}
+}
+
+/* ── Commento per scena + PDF (come le storyboard di Rieti e Viterbo) ── */
+.toolbar .who{display:inline-flex;align-items:center;gap:8px;font-size:14px}
+.toolbar .who input{font-family:var(--sans);font-size:14px;border:1px solid var(--gray-300);padding:6px 9px;width:200px;background:var(--white)}
+.toolbar .who input:focus{outline:2px solid var(--bluette-700);outline-offset:-1px;border-color:var(--bluette-700)}
+.cmt{margin-top:16px;padding:14px 16px 16px;background:var(--gray-100);display:flex;flex-direction:column;gap:10px}
+.cmt label{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-700)}
+.cmt textarea{font-family:var(--sans);font-size:15px;line-height:1.5;color:var(--black);background:var(--white);border:1px solid var(--gray-300);padding:9px 11px;width:100%;min-height:88px;resize:vertical}
+.cmt textarea:focus{outline:2px solid var(--bluette-700);outline-offset:-1px;border-color:var(--bluette-700)}
+.cmt .saved{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-600)}
+.toolbar .pdf-all{font-family:var(--sans);font-size:14px;font-weight:700;line-height:1.3;background:var(--bluette-700);color:var(--white);border:1px solid var(--bluette-700);padding:7px 15px;cursor:pointer;transition:background .14s}
+.toolbar .pdf-all:hover,.toolbar .pdf-all:focus-visible{background:var(--bluette-900);border-color:var(--bluette-900)}
+.toolbar .pdf-all:focus-visible,.toolbar .copy-all:focus-visible,.copy-out button:focus-visible{outline:2px solid var(--black);outline-offset:2px}
+.toolbar .copy-all,.copy-out button{font-family:var(--sans);font-size:14px;font-weight:700;line-height:1.3;background:transparent;color:var(--bluette-700);border:1px solid var(--bluette-700);padding:7px 15px;cursor:pointer;transition:background .14s}
+.toolbar .copy-all:hover,.copy-out button:hover{background:var(--bluette-050)}
+.toolbar .copied{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-600)}
+.copy-out{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:720px;margin:0 auto;background:var(--white);border:1px solid var(--black);padding:14px;display:flex;flex-direction:column;gap:10px}
+.copy-out textarea{font-family:var(--sans);font-size:14px;line-height:1.5;height:40vh;width:100%;border:1px solid var(--gray-300);padding:9px 11px}
+.copy-out button{align-self:flex-end}
+.pdf-head,.pdf-note,.pdf-poster{display:none}
+@media print{ .cmt{display:none} }
+@page{size:A4 portrait;margin:12mm}
+@media print{
+  body.print-one{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.print-one .masthead,body.print-one .hero,body.print-one footer,body.print-one .board > .wrap > h2,
+  body.print-one .board > .wrap > p.lead,body.print-one .beat:not(.printing){display:none!important}
+  body.print-one .wrap{padding:0;max-width:none}
+  body.print-one .board{padding:0}
+  body.print-one .grid{display:block}
+  body.print-one .frame{width:72mm;max-width:72mm}
+  body.print-one .frame .safe{display:none}
+  body.print-one .printing .frame video{display:none}
+  body.print-one .printing .pdf-poster{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+  body.print-one .pdf-head{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--black);padding-bottom:8px;margin-bottom:12px;font-family:var(--mono);font-size:9pt;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+  body.print-one .pdf-head b{color:var(--bluette-700)}
+  body.print-one .info{margin-top:10px;padding-top:10px}
+  body.print-one .info dd{font-size:9.5pt}
+  body.print-one .beat.printing:not(.pdf-first){break-before:page}
+  body.print-one .pdf-note{display:block;margin-top:14px;padding:12px 14px;border-left:3px solid var(--bluette-700);background:var(--bluette-050);break-inside:avoid}
+  body.print-one .pdf-note p:first-child{font-family:var(--mono);font-size:9pt;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--bluette-700);margin-bottom:6px}
+  body.print-one .pdf-note p + p{font-size:11pt;line-height:1.5;white-space:pre-wrap}
+}
+</style>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="eyebrow">OpenEconomics · Storyboard visivo · v2</p>
+    <h1>Coppa del Mondo di sci alpino, l’impatto delle tappe italiane</h1>
+    <p class="sub">Video verticale per i social sullo studio OpenEconomics per Infront, ripreso da Il Sole 24 Ore. Una discesa dal cancelletto all’arrivo: a ogni curva lo sci morde la neve ed entra un dato. Stesso impianto del video Nitto ATP Finals, con lo sciatore al posto della pallina.</p>
+    <dl class="meta">
+      <div><dt>Durata</dt><dd>0:20,5</dd></div>
+      <div><dt>Formato</dt><dd>Verticale 9:16 · 1080×1920 · 30 fps</dd></div>
+      <div><dt>Lingua</dt><dd>Italiano</dd></div>
+      <div><dt>Voiceover</dt><dd>Nessuno</dd></div>
+      <div><dt>Audio</dt><dd>Bip del cancelletto · neve a ogni curva · musica sprint 140 BPM</dd></div>
+      <div><dt>Versione</dt><dd>v2 · 2 dicembre 2026</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="hero" aria-labelledby="tl-h">
+  <div class="wrap">
+    <h2 id="tl-h">Video montato</h2>
+    <div class="player">
+      <video src="out/video-sci-v2.mp4" poster="out/scene/hero.jpg" controls preload="none" aria-label="Video completo — Coppa del Mondo di sci alpino"></video>
+      <p class="caption">0:20,5 · 1080×1920 · 30 fps · suono degli sci dal girato e da effetti, musica senza voce, master a <strong>−14 LUFS</strong>. Ogni numero entra sul fotogramma in cui lo sci morde la neve, conta fino al suo valore e resta a schermo circa 2,5 s; il colpo finale della musica cade a 18,0 s, sul logo.</p>
+    </div>
+    <h2>Tempi e curve</h2>
+    <div class="tl" role="img" aria-label="Linea dei tempi su 20,5 s: partenza, tre curve con un dato ciascuna, schuss con due dati, frenata, codino da 18 s.">
+      <div class="seg" style="flex:2.6"><b>0–2,6</b><span>Partenza</span></div>
+      <div class="seg k" style="flex:3.3"><b>2,6–5,9</b><span>185,8 mln €</span></div>
+      <div class="seg k" style="flex:3.3"><b>5,9–9,2</b><span>8,9 €</span></div>
+      <div class="seg k" style="flex:3.3"><b>9,2–12,5</b><span>61,8 mln €</span></div>
+      <div class="seg k" style="flex:3.6"><b>12,5–16,1</b><span>7 · 104.500</span></div>
+      <div class="seg k" style="flex:1.9"><b>16,1–18</b><span>Frenata</span></div>
+      <div class="seg end" style="flex:2.5"><b>18–20,5</b><span>Codino</span></div>
+      <i class="hit" style="left:calc(1.44/20.5*100%)"></i>
+      <i class="hit" style="left:calc(3.35/20.5*100%)"></i>
+      <i class="hit" style="left:calc(6.78/20.5*100%)"></i>
+      <i class="hit" style="left:calc(9.89/20.5*100%)"></i>
+      <i class="hit" style="left:calc(14.4/20.5*100%)"></i>
+      <i class="hit" style="left:calc(18/20.5*100%)"></i>
+    </div>
+    <div class="ruler" aria-hidden="true"><span>0 s</span><span>5</span><span>10</span><span>15</span><span>20</span></div>
+    <p class="caption">I quadratini lime sono i momenti chiave: la spinta dal cancelletto sul bip lungo (1,44 s), le tre curve con la neve fresca e un dato ciascuna, le tribune che portano i 104.500 spettatori, il logo a 18,0 s. La musica entra con la spinta ed è piena fino al logo.</p>
+  </div>
+</section>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="label">Vista</span>
+    <label class="toggle"><input type="checkbox" id="animToggle" checked> Anima i frame</label>
+    <label class="toggle"><input type="checkbox" id="safeToggle"> Mostra area sicura 9:16</label>
+    <label class="who">Il tuo nome <input type="text" id="whoName" autocomplete="name" placeholder="per firmare i commenti"></label>
+    <button type="button" class="pdf-all" id="pdfAll">Scarica PDF dei commenti</button>
+    <button type="button" class="copy-all" id="copyAll">Copia il testo</button>
+    <span class="copied" id="copied" aria-live="polite"></span>
+  </div>
+</div>
+
+<main class="board">
+  <div class="wrap">
+    <h2>Scena per scena</h2>
+    <p class="lead">Ogni frame è il pezzo vero del montato v2, con grafica e duotone Bluette già applicati. Sotto ogni scena c’è lo spazio per il commento: resta salvato nel browser e si raccoglie con «Scarica PDF dei commenti» o «Copia il testo».</p>
+    <div class="grid anim" id="grid">
+
+      <article class="beat">
+        <div class="frame">
+          <video src="out/scene/s1.mp4" poster="out/scene/s1.jpg" muted loop playsinline preload="none" aria-label="Lo sciatore al cancelletto"></video>
+          <div class="layer"><span class="tc">0:00 – 0:02,6</span></div>
+          <div class="safe"></div>
+        </div>
+        <div class="info">
+          <p class="idx">Scena 01 · Partenza <span class="chip">Clip AI</span></p>
+          <dl><div><dt>On-screen</dt><dd class="">«Coppa del Mondo» · «di sci alpino» · «L’impatto economico delle tappe italiane» (in Lime): un pezzo per bip, ognuno entra di colpo con una piccola sfocatura. Monogramma OE in basso da qui al codino.</dd></div><div><dt>Visivo</dt><dd class="prompt">Sciatore accucciato al cancelletto, guanti lime (l’unico colore pieno nel duotone Bluette). Il quadro non è mai fermo: a ogni bip uno scatto di zoom in avanti, poi la camera corre dietro alla spinta. Lampo di neve sul bip lungo.</dd></div><div><dt>Audio</dt><dd class="prompt">Vento e pubblico lontano · tre bip corti (0,12 · 0,56 · 1,00 s) e il lungo a 1,44 s, sulla spinta. La musica parte con la spinta.</dd></div><div><dt>Prompt</dt><dd class="prompt">Seedance 2.5, 5 s, 9:16, 1080p, primo fotogramma = keyframe del cancelletto: «Realistic sports broadcast footage. The alpine ski racer waits crouched in the start gate, motionless, for about two seconds while the electronic start timer beeps: three short beeps and one long beep. On the long beep he explodes out of the gate, pushing hard with both poles, knocking the start wand…»</dd></div><div><dt>Nota</dt><dd class="note">V2 (2/12): nella v1 la spinta arrivava a 2,6 s e i primi 3 secondi sembravano fermi. Ora parte a 1,4 s e il titolo segue i bip.</dd></div></dl>
+        </div>
+      </article>
+      <article class="beat">
+        <div class="frame">
+          <video src="out/scene/s2.mp4" poster="out/scene/s2.jpg" muted loop playsinline preload="none" aria-label="Prima curva con ventaglio di neve"></video>
+          <div class="layer"><span class="tc">0:02,6 – 0:05,9</span></div>
+          <div class="safe"></div>
+        </div>
+        <div class="info">
+          <p class="idx">Scena 02 · Curva 1 · dato 1 <span class="chip">Clip AI</span></p>
+          <dl><div><dt>On-screen</dt><dd class=""><strong>185,8 mln €</strong> · fatturato attivato sul territorio</dd></div><div><dt>Visivo</dt><dd class="prompt">Curva davanti all’obiettivo, il ventaglio di neve riempie il quadro (rallentatore ×1,25). Il numero entra sul morso dello sci: grande e sfocato, si mette a fuoco con un rimbalzo e un piccolo scossone, intanto conta da 0 a 185,8. Esce a frusta verso l’alto prima del taglio.</dd></div><div><dt>Audio</dt><dd class="prompt">Neve fresca della prima curva, sincronizzata al numero.</dd></div><div><dt>Prompt</dt><dd class="prompt">Seedance 2.5, 5 s, 9:16: «…same racer as the reference image: plain dark navy suit without logos, white helmet, mirrored goggles, lime yellow gloves, red poles. Low camera at the edge of a steep groomed slope in the Dolomites, sunny. The racer comes down fast toward the camera and carves one powerful turn right in front of the lens… throwing a big fan of fresh powder snow…»</dd></div></dl>
+        </div>
+      </article>
+      <article class="beat">
+        <div class="frame">
+          <video src="out/scene/s3.mp4" poster="out/scene/s3.jpg" muted loop playsinline preload="none" aria-label="Seconda curva a sinistra sotto le Dolomiti"></video>
+          <div class="layer"><span class="tc">0:05,9 – 0:09,2</span></div>
+          <div class="safe"></div>
+        </div>
+        <div class="info">
+          <p class="idx">Scena 03 · Curva 2 · dato 2 <span class="chip">Clip AI</span></p>
+          <dl><div><dt>On-screen</dt><dd class=""><strong>8,9 €</strong> · generati per ogni euro investito</dd></div><div><dt>Visivo</dt><dd class="prompt">Teleobiettivo dal basso, curva a sinistra con l’arco di neve in aria (rallentatore ×1,25). Stessa entrata a colpo del numero, lampo di neve sul taglio.</dd></div><div><dt>Audio</dt><dd class="prompt">Neve della seconda curva.</dd></div><div><dt>Prompt</dt><dd class="prompt">Seedance 2.5, 5 s, 9:16: «…Telephoto shot from below the slope, looking up the course with Dolomite peaks behind. The racer passes a gate and carves a sharp turn to the left, hip almost touching the snow… a long arc of snow spraying from the edges into the air…»</dd></div></dl>
+        </div>
+      </article>
+      <article class="beat">
+        <div class="frame">
+          <video src="out/scene/s4.mp4" poster="out/scene/s4.jpg" muted loop playsinline preload="none" aria-label="Onda di neve in controluce"></video>
+          <div class="layer"><span class="tc">0:09,2 – 0:12,5</span></div>
+          <div class="safe"></div>
+        </div>
+        <div class="info">
+          <p class="idx">Scena 04 · Curva 3 · dato 3 <span class="chip">Clip AI</span></p>
+          <dl><div><dt>On-screen</dt><dd class=""><strong>61,8 mln €</strong> · valore sociale stimato</dd></div><div><dt>Visivo</dt><dd class="prompt">Curva larga in controluce, un’onda di neve luminosa riempie la metà alta del quadro (rallentatore ×1,15).</dd></div><div><dt>Audio</dt><dd class="prompt">Neve della terza curva, la più piena.</dd></div><div><dt>Prompt</dt><dd class="prompt">Seedance 2.5, 5 s, 9:16: «…Side camera, backlit by the low winter sun. The racer carves a wide fast turn to the right, crossing the frame, and a huge wave of fresh snow rises from his skis, backlit and glowing, filling the upper half of the frame…»</dd></div></dl>
+        </div>
+      </article>
+      <article class="beat">
+        <div class="frame">
+          <video src="out/scene/s5.mp4" poster="out/scene/s5.jpg" muted loop playsinline preload="none" aria-label="Discesa in posizione a uovo, il paese e il pubblico"></video>
+          <div class="layer"><span class="tc">0:12,5 – 0:16,1</span></div>
+          <div class="safe"></div>
+        </div>
+        <div class="info">
+          <p class="idx">Scena 05 · Schuss · dato 4 <span class="chip">Clip AI</span></p>
+          <dl><div><dt>On-screen</dt><dd class=""><strong>7</strong> località italiane · poi, quando compaiono paese e tribune, <strong>104.500</strong> spettatori</dd></div><div><dt>Visivo</dt><dd class="prompt">Drone a fianco dello sciatore in posizione a uovo; la camera sale e scopre la valle, il paese, le reti e il pubblico al traguardo. Il secondo numero entra a 14,4 s, sulle tribune.</dd></div><div><dt>Audio</dt><dd class="prompt">Vento e sci veloci, pubblico lontano; la musica è piena.</dd></div><div><dt>Prompt</dt><dd class="prompt">Seedance 2.5, 5 s, 9:16: «…Aerial drone shot: the racer in a tight aerodynamic tuck shoots straight down a long fast section of the course… the camera flies alongside and slowly rises, revealing the wide valley below with a mountain village, red safety nets and crowds of spectators near the finish.»</dd></div></dl>
+        </div>
+      </article>
+      <article class="beat">
+        <div class="frame">
+          <video src="out/scene/s6.mp4" poster="out/scene/s6.jpg" muted loop playsinline preload="none" aria-label="Frenata con la neve che copre l’obiettivo"></video>
+          <div class="layer"><span class="tc">0:16,1 – 0:18</span></div>
+          <div class="safe"></div>
+        </div>
+        <div class="info">
+          <p class="idx">Scena 06 · Frenata <span class="chip">Clip AI</span></p>
+          <dl><div><dt>On-screen</dt><dd class="">Nessun dato: solo il monogramma, che esce prima del codino</dd></div><div><dt>Visivo</dt><dd class="prompt">Arrivo verso la camera e frenata di traverso: il muro di neve copre l’obiettivo e il bianco vira in Bluette 900, da cui nasce il codino. Invariata dalla v1, ad Alessio piaceva.</dd></div><div><dt>Audio</dt><dd class="prompt">Raschiata della frenata e neve sull’obiettivo; colpo finale della musica sul logo a 18,0 s.</dd></div><div><dt>Prompt</dt><dd class="prompt">Seedance 2.5, 5 s, 9:16: «…Finish area at the bottom of the course. The racer arrives fast straight toward a low static camera and does a hard hockey stop sideways right in front of the lens: a thick wall of snow sprays up toward the camera and covers the whole frame in white powder…»</dd></div></dl>
+        </div>
+      </article>
+      <article class="beat">
+        <div class="frame">
+          <video src="out/scene/s7.mp4" poster="out/scene/s7.jpg" muted loop playsinline preload="none" aria-label="Codino OpenEconomics"></video>
+          <div class="layer"><span class="tc">0:18 – 0:20,5</span></div>
+          <div class="safe"></div>
+        </div>
+        <div class="info">
+          <p class="idx">Scena 07 · Chiusura <span class="chip keep">Codino OE</span></p>
+          <dl><div><dt>On-screen</dt><dd class="">Logo OpenEconomics · «We measure what really matters» · in basso: «Studio OpenEconomics per Infront» · APPROFONDIMENTO SU IL SOLE 24 ORE · «Fonte: studio OpenEconomics per Infront, ripreso da Il Sole 24 Ore.»</dd></div><div><dt>Visivo</dt><dd class="prompt">Bluette 900 pieno. Il logo si stampa al centro, il payoff entra mezzo secondo dopo, le righe della fonte subito dopo.</dd></div><div><dt>Audio</dt><dd class="prompt">Coda della musica che si spegne.</dd></div><div><dt>Nota</dt><dd class="note">Codino fisso di tutti i video OE. Righe in basso dal brief, alla lettera.</dd></div></dl>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Note di lettura</h2>
+    <ul>
+      <li><strong>Un dato, una curva, un suono.</strong> Ogni numero entra quando lo sci morde la neve, insieme al suono della neve fresca; resta per la lettura ed esce prima del taglio. I dati non si accumulano.</li>
+      <li><strong>Testi alla lettera</strong> dalla storyboard del brief (<code>Storyboard_video Sci.docx</code>), senza pretitoli.</li>
+      <li><strong>Numeri</strong> in Atkinson Mono bold Lime, 300–330 px su 1080, con virgola e punto stretti, come nella scala tipografica dei video OE; didascalie in Hedvig bianco 66 px.</li>
+      <li><strong>Trattamento</strong>: duotone Bluette, i guanti dello sciatore sono l’unica cosa a colori pieni (come la pallina nel tennis).</li>
+      <li><strong>Elementi fissi</strong>: solo il monogramma OE in basso, nessun logo partner.</li>
+      <li><strong>Girato generato con AI</strong> (Magnific, Seedance 2.5): sei clip da 5 s, cartella «Coppa del Mondo Sci 2026» del progetto OpenEconomics. Nessun atleta reale, nessun marchio sulla tuta.</li>
+    </ul>
+    <h2>Cosa cambia nella v2</h2>
+    <ul>
+      <li><strong>Attacco</strong>: spinta dal cancelletto a 1,4 s invece di 2,6; zoom a scatti sui bip e titolo che entra un pezzo per bip.</li>
+      <li><strong>Numeri</strong>: più grandi, in Lime, contano fino al valore ed entrano di colpo con un piccolo scossone.</li>
+      <li><strong>Ritmo</strong>: zoom continuo sul girato, lampo di neve a ogni taglio, testi che escono a frusta verso l’alto.</li>
+      <li><strong>Chiusura</strong>: invariata, con la neve che arriva sull’obiettivo.</li>
+    </ul>
+    <h2>Da decidere</h2>
+    <ul>
+      <li><strong>Didascalie in Lime</strong> al posto dei numeri: idea di Alessio, provabile in pochi minuti.</li>
+      <li><strong>Definizione del girato</strong>: le clip usate sono le anteprime a 608×1080; per il definitivo servono gli originali 1080×1920 da Magnific.</li>
+    </ul>
+    <p class="fine">OpenEconomics · Bluette #4400B3 · Lime #B9FF69 · Hedvig Letters Serif + Atkinson Hyperlegible</p>
+  </div>
+</footer>
+<script>
+document.getElementById('safeToggle').addEventListener('change', function(e){
+  document.getElementById('grid').classList.toggle('show-safe', e.target.checked);
+});
+var animOn = true;
+var videos = Array.prototype.slice.call(document.querySelectorAll('.frame video'));
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(entry){
+    var v = entry.target;
+    if (entry.isIntersecting && animOn){
+      if (v.preload === 'none'){ v.preload = 'auto'; v.load(); }
+      v.play().catch(function(){});
+    } else { v.pause(); }
+  });
+}, { rootMargin: '100px', threshold: 0.25 });
+videos.forEach(function(v){ io.observe(v); });
+document.getElementById('animToggle').addEventListener('change', function(e){
+  animOn = e.target.checked;
+  document.getElementById('grid').classList.toggle('anim', animOn);
+  videos.forEach(function(v){
+    if (!animOn){ v.pause(); v.currentTime = 0; return; }
+    var r = v.getBoundingClientRect();
+    if (r.top < innerHeight && r.bottom > 0){
+      if (v.preload === 'none'){ v.preload = 'auto'; v.load(); }
+      v.play().catch(function(){});
+    }
+  });
+});
+
+/* ── Commenti: uno per scena, salvati nel browser di chi scrive; «Scarica PDF» li raccoglie tutti ── */
+(function(){
+  var store = {
+    get: function(k){ try { return localStorage.getItem(k) || ''; } catch(e){ return ''; } },
+    set: function(k, v){ try { localStorage.setItem(k, v); return true; } catch(e){ return false; } }
+  };
+  var PFX = 'oe-sci:';
+  var who = document.getElementById('whoName');
+  who.value = store.get(PFX + 'nome');
+  who.addEventListener('input', function(){ store.set(PFX + 'nome', who.value.trim()); });
+  var today = function(){ return new Date().toLocaleDateString('it-IT', {day:'numeric', month:'long', year:'numeric'}); };
+  var beats = Array.prototype.slice.call(document.querySelectorAll('.beat'));
+  var sceneTitle = function(beat){ return beat.querySelector('.info .idx').firstChild.textContent.trim(); };
+  var copied = document.getElementById('copied');
+
+  beats.forEach(function(beat, i){
+    var short = sceneTitle(beat).split('·')[0].trim();
+    var key = PFX + 'scena-' + i, id = 'cmt-' + i;
+    var box = document.createElement('div'); box.className = 'cmt';
+    box.innerHTML = '<label for="' + id + '">Commento · ' + short + '</label>' +
+      '<textarea id="' + id + '" placeholder="Scrivi qui cosa cambiare in questa scena"></textarea>' +
+      '<span class="saved" aria-live="polite"></span>';
+    beat.appendChild(box);
+    var ta = box.querySelector('textarea'), saved = box.querySelector('.saved');
+    ta.value = store.get(key);
+    if (ta.value) saved.textContent = 'Salvato in questo browser';
+    ta.addEventListener('input', function(){
+      saved.textContent = store.set(key, ta.value) ? 'Salvato in questo browser' : 'Non salvato: scarica il PDF prima di chiudere';
+    });
+  });
+  var commented = function(){
+    return beats.filter(function(beat){ return beat.querySelector('.cmt textarea').value.trim(); });
+  };
+
+  // un solo PDF: una pagina per ogni scena commentata, con il frame, le schede e il commento
+  document.getElementById('pdfAll').addEventListener('click', function(){
+    var list = commented();
+    if (!list.length){ copied.textContent = 'Nessun commento da scaricare'; return; }
+    var name = who.value.trim(), added = [], waits = [];
+    list.forEach(function(beat, n){
+      var head = document.createElement('div'); head.className = 'pdf-head';
+      head.innerHTML = '<span></span><span><b></b></span>';
+      head.firstChild.textContent = 'Storyboard Coppa del Mondo sci · commenti' + (name ? ' di ' + name : '') + ' · ' + today();
+      head.querySelector('b').textContent = sceneTitle(beat) + ' · ' + (n + 1) + '/' + list.length;
+      var note = document.createElement('div'); note.className = 'pdf-note';
+      note.innerHTML = '<p>Commento</p><p></p>';
+      note.lastChild.textContent = beat.querySelector('.cmt textarea').value.trim();
+      beat.insertBefore(head, beat.firstChild); beat.appendChild(note);
+      added.push(head, note);
+      // il video non si stampa: al suo posto il fotogramma
+      var v = beat.querySelector('.frame video');
+      if (v){
+        v.pause();
+        var img = document.createElement('img'); img.className = 'pdf-poster'; img.alt = '';
+        img.src = v.getAttribute('poster'); v.parentNode.insertBefore(img, v.nextSibling);
+        added.push(img); if (img.decode) waits.push(img.decode().catch(function(){}));
+      }
+      beat.classList.add('printing'); if (n === 0) beat.classList.add('pdf-first');
+    });
+    var oldTitle = document.title;
+    document.title = 'Sci-storyboard-commenti' + (name ? '-' + name.replace(/\s+/g, '-') : '');   // nome del file PDF
+    document.body.classList.add('print-one');
+    var done = function(){
+      window.removeEventListener('afterprint', done);
+      document.body.classList.remove('print-one');
+      list.forEach(function(beat){ beat.classList.remove('printing', 'pdf-first'); });
+      added.forEach(function(n){ n.remove(); });
+      document.title = oldTitle;
+    };
+    window.addEventListener('afterprint', done);
+    Promise.all(waits).then(function(){ window.print(); });
+  });
+
+  // tutti i commenti in un testo solo, da incollare in una mail o in un documento
+  document.getElementById('copyAll').addEventListener('click', function(){
+    var name = who.value.trim(), parts = commented().map(function(beat){
+      return sceneTitle(beat) + '\n' + beat.querySelector('.cmt textarea').value.trim();
+    });
+    if (!parts.length){ copied.textContent = 'Nessun commento da copiare'; return; }
+    var text = 'Storyboard Coppa del Mondo sci · commenti' + (name ? ' di ' + name : '') + ' · ' + today() +
+      '\n' + location.href.split('#')[0] + '\n\n' + parts.join('\n\n');
+    var fallback = function(){
+      var old = document.querySelector('.copy-out'); if (old) old.remove();
+      var p = document.createElement('div'); p.className = 'copy-out';
+      p.innerHTML = '<textarea readonly aria-label="Testo dei commenti"></textarea><button type="button">Chiudi</button>';
+      p.querySelector('textarea').value = text;
+      p.querySelector('button').addEventListener('click', function(){ p.remove(); });
+      document.body.appendChild(p); p.querySelector('textarea').select();
+      copied.textContent = 'Seleziona e copia il testo';
+    };
+    if (navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(function(){
+        copied.textContent = parts.length + (parts.length === 1 ? ' commento copiato' : ' commenti copiati');
+      }, fallback);
+    } else fallback();
+  });
+})();
+</script>
+
+</body>
+</html>
